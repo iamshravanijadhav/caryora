@@ -3,7 +3,6 @@
 **Caryora** is an AI-powered career development platform that helps students explore career opportunities, identify skill gaps, and build personalized learning roadmaps based on their interests, skills, and goals.
 
 ### 🌐 Live Demo
-**[Explore Caryora](https://caryora.vercel.app/)**
 
 - Frontend: [caryora.vercel.app](https://caryora.vercel.app/)
 - Backend API: [caryora-backend.onrender.com](https://caryora-backend.onrender.com/api/health)
