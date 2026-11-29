@@ -37,7 +37,7 @@
 3. Create a `.env` file and configure your Gemini API key:
    ```env
    GEMINI_API_KEY=your_api_key
-   GEMINI_MODEL=gemini-2.5-flash
+   GEMINI_MODEL=gemini-3.8-flash
    ```
 
 4. Start the application:
