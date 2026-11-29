@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-main: #F5F0E8;
+  --bg-secondary: #EAE4DC;
+  --bg-card: #FFFDF8;
+  --accent-primary: #8373A8;
+  --accent-secondary: #8295B5;
+  --planet-beige: #D8C5A5;
+  --text-main: #29263A;
+  --text-secondary: #777386;
+  --border-color: #E2D9CF;
+
+  --accent-primary-soft: rgba(131, 115, 168, 0.12);
+  --accent-secondary-soft: rgba(130, 149, 181, 0.14);
+  --planet-beige-soft: rgba(216, 197, 165, 0.28);
+  --star-color: rgba(131, 115, 168, 0.25);
+  --orbit-color: rgba(130, 149, 181, 0.26);
+  --shadow-card: 0 8px 30px -12px rgba(41, 38, 58, 0.08);
+  --btn-text-on-accent: #FFFDF8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #17152B;
+  --bg-secondary: #211D39;
+  --bg-card: #292440;
+  --accent-primary: #A99ACB;
+  --accent-secondary: #8295B5;
+  --planet-beige: #D8C5A5;
+  --text-main: #F5EFE4;
+  --text-secondary: #B9B4C9;
+  --border-color: #3C3652;
+
+  --accent-primary-soft: rgba(169, 154, 203, 0.14);
+  --accent-secondary-soft: rgba(130, 149, 181, 0.16);
+  --planet-beige-soft: rgba(216, 197, 165, 0.16);
+  --star-color: rgba(245, 239, 228, 0.34);
+  --orbit-color: rgba(169, 154, 203, 0.18);
+  --shadow-card: 0 14px 36px -14px rgba(10, 8, 22, 0.55);
+  --btn-text-on-accent: #17152B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif-display {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+}
+
+/* Smooth theme transitions across surfaces */
+.theme-surface,
+.theme-card,
+.theme-input,
+.theme-btn {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle deep-space starfield pattern kept very gentle for readability */
+.celestial-backdrop {
+  position: relative;
+}
+
+.celestial-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--star-color) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 28% 42%, var(--star-color) 100%, transparent),
+    radial-gradient(1px 1px at 46% 12%, var(--star-color) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 67% 26%, var(--star-color) 100%, transparent),
+    radial-gradient(1px 1px at 84% 16%, var(--star-color) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 91% 54%, var(--star-color) 100%, transparent),
+    radial-gradient(1px 1px at 18% 78%, var(--star-color) 100%, transparent),
+    radial-gradient(1.4px 1.4px at 54% 83%, var(--star-color) 100%, transparent),
+    radial-gradient(1px 1px at 76% 72%, var(--star-color) 100%, transparent);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .theme-surface,
+  .theme-card,
+  .theme-input,
+  .theme-btn {
+    transition: none;
+  }
+}
